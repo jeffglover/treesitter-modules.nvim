@@ -25,7 +25,10 @@ end
 ---@return async.Task
 function M.install(languages)
     local ignore = M.resolve(M.config.ignore_install)
-    local install = util.difference(M.resolve(languages), ignore)
+    local install = util.difference(
+        util.difference(M.resolve(languages), ignore),
+        M.parsers()
+    )
     return require('nvim-treesitter').install(install)
 end
 
